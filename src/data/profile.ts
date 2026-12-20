@@ -233,11 +233,13 @@ export interface Figure {
 
 /** The page's "experience" block: verified numbers instead of years. */
 export const figures: Figure[] = [
-  { value: '~266', label: tx('commits on V2V', 'V2V’dagi commitlar', 'коммитов в V2V') },
-  { value: '0', label: tx('OOM crashes in a 33-request stress test', '33 so‘rovli stress testda OOM', 'OOM в стресс-тесте на 33 запроса') },
   { value: '0.049', label: tx('voice clone CER (DOWO)', 'ovoz klon CER (DOWO)', 'CER клона голоса (DOWO)') },
+  { value: '1.4 GB', label: tx('VRAM for the fine-tuned voice model (DOWO)', 'fine-tune qilingan ovoz modeli VRAM’i (DOWO)', 'VRAM дообученной голосовой модели (DOWO)') },
+  { value: '100', label: tx('checks in 7 new test files (DOWO)', '7 ta yangi test faylidagi tekshiruvlar (DOWO)', 'проверок в 7 новых тестовых файлах (DOWO)') },
+  { value: '10+', label: tx('LLM providers orchestrated (OsonSlayd)', 'boshqarilgan LLM provayderlar (OsonSlayd)', 'LLM-провайдеров в оркестрации (OsonSlayd)') },
+  { value: '~266', label: tx('commits on V2V', 'V2V’dagi commitlar', 'коммитов в V2V') },
+  { value: '0', label: tx('OOM crashes in a 33-request stress test (V2V)', '33 so‘rovli stress testda OOM (V2V)', 'OOM в стресс-тесте на 33 запроса (V2V)') },
   { value: '75K', label: tx('people use the SlaydTop Telegram bot', 'kishi SlaydTop Telegram botidan foydalanadi', 'человек пользуются Telegram-ботом SlaydTop') },
-  { value: '10+', label: tx('LLM providers orchestrated', 'boshqarilgan LLM provayderlar', 'LLM-провайдеров в оркестрации') },
   { value: '27 / 35', label: tx('students I mentored won grants', 'men o‘qitgan o‘quvchilar grant yutdi', 'моих студентов выиграли гранты') },
 ]
 
