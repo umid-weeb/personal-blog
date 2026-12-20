@@ -128,14 +128,18 @@ const LanguageContext = createContext<{
 })
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
+  /* Every visit opens in English. A choice is kept for the rest of the tab's
+     session (reloads, the blog, /world) but not across visits. */
   const [language, setLanguage] = useState<Language>(() => {
     if (typeof window === 'undefined') return 'en'
-    const saved = window.localStorage.getItem('site-language')
+    const saved = window.sessionStorage.getItem('site-language')
     return saved === 'uz' || saved === 'ru' ? saved : 'en'
   })
 
   useEffect(() => {
-    window.localStorage.setItem('site-language', language)
+    window.sessionStorage.setItem('site-language', language)
+    window.localStorage.removeItem('site-language')
+    document.documentElement.lang = language
   }, [language])
 
   const t = (key: string, fallback = key) => content[key]?.[language] ?? fallback

@@ -19,9 +19,9 @@ export const identity = {
   role: tx('backend & ai engineer', 'backend va ai muhandis', 'backend и ai инженер'),
   prompt: tx('whoami', 'whoami', 'whoami'),
   intro: tx(
-    'I build Python backends and AI pipelines — speech recognition, translation and voice synthesis — and run them on my own GPU servers.',
-    'Python backend va AI pipeline’lar quraman — nutqni tanish, tarjima va ovoz sintezi — va ularni o‘z GPU serverlarimda ishlataman.',
-    'Пишу backend на Python и AI-пайплайны — распознавание речи, перевод и синтез голоса — и запускаю их на собственных GPU-серверах.',
+    'I write Python backends and AI pipelines for speech recognition, translation and voice synthesis, and I run them on my own GPU servers.',
+    'Nutqni tanish, tarjima va ovoz sintezi uchun Python backend va AI pipeline’lar yozaman, keyin ularni o‘z GPU serverlarimda ishga tushiraman.',
+    'Пишу на Python бэкенды и AI-пайплайны для распознавания речи, перевода и синтеза голоса и сам запускаю их на своих GPU-серверах.',
   ),
 }
 
@@ -43,34 +43,34 @@ export interface Row {
 
 export const about = {
   lead: tx(
-    'Backend & AI engineer who also does the DevOps. Software Engineering (AI/ML) student at PDP University on a full grant.',
-    'Backend va AI muhandis, DevOps’ni ham o‘zim qilaman. PDP University’da Software Engineering (AI/ML) yo‘nalishida 100% grant asosida o‘qiyman.',
-    'Backend и AI инженер, DevOps тоже на мне. Студент PDP University, Software Engineering (AI/ML), 100% грант.',
+    'I’m a backend and AI engineer, and I handle the DevOps side myself. I study Software Engineering (AI/ML) at PDP University on a full grant.',
+    'Backend va AI muhandisman, DevOps ishlarini ham o‘zim qilaman. PDP University’da Software Engineering (AI/ML) yo‘nalishida to‘liq grant bilan o‘qiyman.',
+    'Я backend и AI инженер, DevOps тоже делаю сам. Учусь в PDP University на Software Engineering (AI/ML) по полному гранту.',
   ),
   rows: [
     {
       key: tx('now', 'hozir', 'сейчас'),
       value: tx(
-        'V2V — main developer of an Uzbek AI video dubbing platform',
-        'V2V — o‘zbekcha AI video dublyaj platformasining asosiy dasturchisi',
-        'V2V — основной разработчик платформы AI-дубляжа видео на узбекский',
+        'DOWO, an Uzbek voice AI call-center (team project)',
+        'DOWO, o‘zbekcha ovozli AI call-markaz (jamoaviy loyiha)',
+        'DOWO, голосовой AI call-центр на узбекском (командный проект)',
       ),
-      href: 'https://v2v.best',
+      href: 'https://dowo.uz',
     },
     {
-      key: tx('mentor', 'mentor', 'ментор'),
+      key: tx('teaching', 'o‘qitish', 'преподаю'),
       value: tx(
-        'PDP Academy — C++ & algorithms, 35 students',
-        'PDP Academy — C++ va algoritmlar, 35 o‘quvchi',
-        'PDP Academy — C++ и алгоритмы, 35 студентов',
+        'C++ and algorithms mentor at PDP Academy, 35 students',
+        'PDP Academy’da C++ va algoritmlar mentori, 35 o‘quvchi',
+        'Ментор по C++ и алгоритмам в PDP Academy, 35 студентов',
       ),
     },
     {
       key: tx('study', 'ta’lim', 'учёба'),
       value: tx(
-        'PDP University — Software Engineering (AI/ML), 100% grant',
-        'PDP University — Software Engineering (AI/ML), 100% grant',
-        'PDP University — Software Engineering (AI/ML), 100% грант',
+        'Software Engineering (AI/ML) at PDP University, full grant',
+        'PDP University, Software Engineering (AI/ML), to‘liq grant',
+        'PDP University, Software Engineering (AI/ML), полный грант',
       ),
     },
     {
