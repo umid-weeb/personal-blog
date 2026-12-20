@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect } from 'react'
 import { WorldProvider, useWorld } from '@/state/WorldContext'
 import { useControls } from '@/hooks/useControls'
 import { articleSlug, navigate, routes, usePathname } from '@/lib/router'
-import { Landing } from '@/components/site/Landing'
+import { Home } from '@/components/site/Home'
 import { BlogArticle, BlogIndex } from '@/components/site/Blog'
 import { Boot } from '@/components/ui/Boot'
 import { Hud } from '@/components/ui/Hud'
@@ -14,6 +14,7 @@ import { getArticle } from '@/data/lab'
 import { site } from '@/data/site'
 import { LanguageProvider } from '@/state/LanguageContext'
 import '@/styles/ui.css'
+import '@/styles/site.css'
 
 /**
  * The station is the only thing that pulls three.js, so it stays behind a
@@ -25,18 +26,17 @@ const World = lazy(() => import('@/components/world/World'))
 /**
  * Four routes.
  *
- *   /            the portfolio — 3D on desktop, the page on touch
+ *   /            the portfolio page, on every device
  *   /world       the 3D demo, explicitly, on any device
  *   /blog        the write-ups
  *   /blog/:slug  one write-up
  *
- * The split at `/` is not a fallback. A phone reaches this content faster by
- * reading it than by walking a station on a five-inch screen, so on touch the
- * page is the site and the world is an optional demo behind its own URL.
+ * The page is the site everywhere: a recruiter reaches the content faster by
+ * reading it than by walking a station. The world is an optional demo.
  */
 function Routes() {
   const pathname = usePathname()
-  const { hasWebGL, isTouch } = useWorld()
+  const { hasWebGL } = useWorld()
 
   const slug = articleSlug(pathname)
   const worldAvailable = hasWebGL
@@ -46,16 +46,14 @@ function Routes() {
   if (slug) return <BlogArticle slug={slug} />
   if (pathname === routes.blog) return <BlogIndex />
 
-  const wantsWorld = pathname === routes.world
-  /* Desktop keeps the world as the front door; touch has to ask for it. */
-  const showWorld = worldAvailable && (wantsWorld || !isTouch)
+  /* The page is the front door on every device; the station is opt-in. */
+  if (pathname !== routes.world) return <Home canEnterWorld={worldAvailable} />
 
-  if (!showWorld) {
+  if (!worldAvailable) {
     /* Someone who asked for /world without a context should not get a blank
-       page — send them to the one that works and leave no dead entry in the
-       history for Back to land on. */
-    if (wantsWorld && !worldAvailable) navigate(routes.home, { replace: true })
-    return <Landing canEnterWorld={worldAvailable} />
+       page — send them home and leave no dead entry in the history. */
+    navigate(routes.home, { replace: true })
+    return <Home canEnterWorld={false} />
   }
 
   return <WorldExperience />
@@ -91,7 +89,7 @@ function useDocumentTitle(pathname: string, slug: string | null) {
     document.title = article
       ? `${article.meta.title} — ${site.person}`
       : pathname === routes.blog
-        ? `Lab — ${site.title}`
+        ? `Blog — ${site.title}`
         : pathname === routes.world
           ? `Ibroximjon Space — ${site.person}`
           : site.title

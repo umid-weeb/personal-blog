@@ -1,19 +1,13 @@
 # ibroximjon.uz
 
-A developer portfolio with two front doors.
+Personal site and blog of Ibroximjon Isroilov — backend & AI engineer.
 
-**On a desktop**, `/` opens Ibroximjon SPACE — a station you walk through. You
-spawn on the deck and explore seven destinations on a ring around a central
-hub: About, Projects, Skills, Experience, Process, Lab and Contact. Walking
-into one lights it and offers to open it; opening it flies the camera in and
-raises a holographic panel. The projects bay holds seven exhibits, each a
-hologram carrying its own screenshot.
+`/` is a single reading column in a terminal style: about, projects, numbers,
+skills, latest posts and contact, in Uzbek, English and Russian, with a dark
+and a light theme. It is the front door on every device.
 
-**On a phone**, `/` opens the portfolio as a page. That is not a fallback: a
-phone reaches the content faster by reading it than by walking a station on a
-five-inch screen, so on touch the page *is* the site and the world is an
-optional demo behind `/world`. The renderer is never downloaded unless
-somebody asks for it.
+The older 3D station is still here as an optional demo at `/world`; its
+renderer is lazy-loaded and never downloaded unless somebody opens it.
 
 The write-ups live at `/blog`, with a URL per article.
 
@@ -21,7 +15,7 @@ The write-ups live at `/blog`, with a URL per article.
 
 | Route         | What it is                                                   |
 | ------------- | ------------------------------------------------------------ |
-| `/`           | The portfolio — the 3D station on desktop, the page on touch  |
+| `/`           | The portfolio page, on every device                           |
 | `/world`      | The 3D demo, explicitly, on any device                        |
 | `/blog`       | Every write-up                                                |
 | `/blog/:slug` | One write-up                                                  |
@@ -105,6 +99,9 @@ src/
 
 ### Content lives in `src/data`
 
+The page routes read `profile.ts` (every string in en / uz / ru). The 3D
+world reads the other files below.
+
 Nothing is hard-coded in a component. Adding a project is one entry in
 `projects.ts` — the exhibit, the bay list, the panel and the written document
 all read from it. The same is true of skills, experience, process and the
@@ -122,10 +119,8 @@ a file — no component to touch, no index to update.
 
 ```
 src/content/lab/
-  01-availability.md
-  02-notifications.md
-  03-perceived-speed.md
-  04-vps.md
+  01-v2v-own-gpu.md
+  02-choosing-a-translation-model.md
 ```
 
 The numeric prefix sets the order, because the order of a set of write-ups is
@@ -136,12 +131,12 @@ Each file opens with frontmatter:
 
 ```markdown
 ---
-slug: availability-is-concurrency
-title: Availability is a concurrency problem
-project: Dacha
+slug: choosing-a-translation-model
+title: Picking a translation model with real payloads
+project: V2V
 summary: One sentence that has to work on its own in the index.
-status: draft
-tags: [Node.js, MongoDB, Booking]
+status: published
+tags: [LLM, Evaluation, Python]
 ---
 
 The body is ordinary markdown from here.
@@ -201,7 +196,12 @@ is what a crawler and a visitor without WebGL get.
 - **`prefers-reduced-motion` is honoured throughout** — the arrival move, the
   gyros, the dust, the pulses and the avatar's gait all check it.
 
-## Deployment
+## Deployment and updates
+
+The site updates itself through Vercel's Git integration: every push to
+`main` is built and deployed to production. Publishing a post is therefore
+one step — add a markdown file to `src/content/lab`, push, and it appears on
+`/blog`, in the home page's latest posts and in the world's LAB panel.
 
 Vercel, configured in `vercel.json`:
 

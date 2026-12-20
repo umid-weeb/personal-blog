@@ -1,78 +1,76 @@
 import { articles, getArticle } from '@/data/lab'
-import { lab } from '@/data/site'
+import { writing } from '@/data/profile'
 import { routes } from '@/lib/router'
-import { Link } from './Link'
-import { SiteHeader, SiteFooter } from './Chrome'
 import { useLanguage } from '@/state/LanguageContext'
+import { PageShell } from './Chrome'
+import { Link } from './Link'
 
-/** `/blog` — every write-up. */
-export function BlogIndex() {
-  const { copy } = useLanguage()
+function Prompt({ command }: { command: string }) {
   return (
-    <div className="page page--narrow">
-      <SiteHeader back={{ to: routes.home, label: copy.portfolio }} />
+    <p className="tp-prompt">
+      <span className="tp-accent">~ $</span> {command}
+    </p>
+  )
+}
 
-      <main>
-        <header className="block-head">
-          <p className="block-eyebrow">
-            <span className="block-eyebrow__rule" aria-hidden />
-            {copy.fieldNotes}
-          </p>
-          <h1 className="block-title">{copy.lab}</h1>
-        </header>
+/** `/blog` — every write-up. New posts appear by adding a file to src/content/lab. */
+export function BlogIndex() {
+  const { language } = useLanguage()
+  const note = writing.enOnly[language]
 
-        <p className="block-lead">{lab.body}</p>
+  return (
+    <PageShell>
+      <section className="tp-hero tp-hero--small">
+        <Prompt command="ls ./blog" />
+        <h1 className="tp-h1">blog</h1>
+        <p className="tp-lead">
+          {writing.lead[language]} {note && <span className="tp-dim">{note}</span>}
+        </p>
+      </section>
 
-        {articles.length === 0 ? (
-          <p className="lab-status">{lab.status}</p>
-        ) : (
-          <ol className="notes">
-            {articles.map((entry, i) => (
-              <li key={entry.meta.slug}>
-                <Link className="note" to={routes.article(entry.meta.slug)}>
-                  <span className="note-index">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="note-main">
-                    <span className="note-title">{entry.meta.title}</span>
-                    <span className="note-summary">{entry.meta.summary}</span>
-                    <span className="note-meta">
-                      {entry.meta.project && <span className="note-project">{entry.meta.project}</span>}
-                      <span>{entry.meta.minutes} min</span>
-                      {entry.meta.status === 'draft' && <span className="note-draft">DRAFT</span>}
-                    </span>
+      {articles.length === 0 ? (
+        <p className="tp-dim">{writing.empty[language]}</p>
+      ) : (
+        <ol className="tp-index">
+          {articles.map((a) => (
+            <li key={a.meta.slug}>
+              <Link className="tp-entry" to={routes.article(a.meta.slug)}>
+                <span className="tp-entry__title">{a.meta.title}</span>
+                <span className="tp-entry__summary">{a.meta.summary}</span>
+                <span className="tp-entry__meta tp-mono">
+                  {a.meta.project && <span className="tp-accent">{a.meta.project}</span>}
+                  {a.meta.tags.map((t) => (
+                    <span key={t}>#{t.toLowerCase()}</span>
+                  ))}
+                  <span>
+                    {a.meta.minutes} {writing.min[language]}
                   </span>
-                  <span className="note-go" aria-hidden>{copy.read} →</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        )}
-      </main>
-
-      <SiteFooter />
-    </div>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      )}
+    </PageShell>
   )
 }
 
 /** `/blog/:slug` — one write-up. */
 export function BlogArticle({ slug }: { slug: string }) {
-  const { copy } = useLanguage()
+  const { language } = useLanguage()
   const article = getArticle(slug)
 
   if (!article) {
     return (
-      <div className="page page--narrow">
-        <SiteHeader back={{ to: routes.blog, label: `← ${copy.viewAllNotes}` }} />
-        <main>
-          <h1 className="block-title">{copy.noPublicDeployment}</h1>
-          <p className="block-lead">
-            There is no note at that address. It may have been renamed.
-          </p>
-          <Link className="btn" to={routes.blog}>
-            {copy.viewAllNotes} →
+      <PageShell>
+        <section className="tp-hero tp-hero--small">
+          <Prompt command={`cat ./blog/${slug}.md`} />
+          <p className="tp-lead">{writing.notFound[language]}</p>
+          <Link className="tp-more" to={routes.blog}>
+            ← {writing.all[language]}
           </Link>
-        </main>
-        <SiteFooter />
-      </div>
+        </section>
+      </PageShell>
     )
   }
 
@@ -80,42 +78,37 @@ export function BlogArticle({ slug }: { slug: string }) {
   const next = articles[index + 1]
 
   return (
-    <div className="page page--narrow">
-      <SiteHeader back={{ to: routes.blog, label: `← ${copy.viewAllNotes}` }} />
+    <PageShell>
+      <article>
+        <header className="tp-hero tp-hero--small">
+          <p className="tp-crumbs tp-mono">
+            <Link to={routes.blog}>← blog</Link>
+            {article.meta.project && <span className="tp-accent">{article.meta.project}</span>}
+            <span>
+              {article.meta.minutes} {writing.min[language]}
+            </span>
+          </p>
+          <h1 className="tp-h1 tp-h1--article">{article.meta.title}</h1>
+          <p className="tp-lead">{article.meta.summary}</p>
+        </header>
 
-      <main>
-        <article>
-          <header className="reader-head">
-            <p className="reader-meta">
-              {article.meta.project && <span>{article.meta.project}</span>}
-              <span>{article.meta.minutes} MIN {copy.read}</span>
-              {article.meta.status === 'draft' && <span className="reader-draft">DRAFT</span>}
-            </p>
-            <h1 className="reader-title">{article.meta.title}</h1>
-            <p className="reader-summary">{article.meta.summary}</p>
-          </header>
+        {/* Compiled from local .md files at build time by plugins/markdown —
+            authored content in this repo, never anything a visitor supplied. */}
+        <div className="tp-prose" dangerouslySetInnerHTML={{ __html: article.html }} />
+      </article>
 
-          {/* Compiled from local .md files at build time by plugins/markdown —
-              authored content, never anything a visitor supplied. */}
-          <div className="prose" dangerouslySetInnerHTML={{ __html: article.html }} />
-        </article>
-
-        <nav className="reader-next" aria-label="More notes">
-          {next ? (
-            <Link className="next-note" to={routes.article(next.meta.slug)}>
-              <span className="next-note__k">{copy.next}</span>
-              <span className="next-note__v">{next.meta.title}</span>
-              <span aria-hidden>→</span>
-            </Link>
-          ) : (
-            <Link className="btn" to={routes.blog}>
-              {copy.viewAllNotes} →
-            </Link>
-          )}
-        </nav>
-      </main>
-
-      <SiteFooter />
-    </div>
+      <nav className="tp-next" aria-label="More posts">
+        {next ? (
+          <Link to={routes.article(next.meta.slug)} className="tp-post">
+            <span className="tp-dim tp-mono">{writing.next[language]} →</span>
+            <span className="tp-post__title">{next.meta.title}</span>
+          </Link>
+        ) : (
+          <Link className="tp-more" to={routes.blog}>
+            ← {writing.all[language]}
+          </Link>
+        )}
+      </nav>
+    </PageShell>
   )
 }

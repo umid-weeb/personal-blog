@@ -3,12 +3,12 @@
 export const site = {
   name: 'IBROXIMJON',
   person: 'Ibroximjon Isroilov',
-  role: 'Software Engineer',
+  role: 'Backend & AI Engineer',
   domain: 'ibroximjon.uz',
   origin: 'https://ibroximjon.uz',
-  title: 'Ibroximjon — Software Engineer',
+  title: 'Ibroximjon Isroilov — Backend & AI Engineer',
   description:
-    'Ibroximjon Isroilov is a software engineer and AI/Ml engineer, systems, APIs, automation and interactive experiences. Explore the work as a 3D space station.',
+    'Ibroximjon Isroilov — backend & AI engineer. Python, FastAPI, speech AI (STT/TTS), LLMs and DevOps. Main developer of V2V, an Uzbek AI video dubbing platform.',
 } as const
 
 export const about = {
@@ -35,7 +35,7 @@ export const contact = {
   body: 'Open for product work, client projects and long-running collaborations.',
   /* Only links that already existed in this repository. Nothing invented. */
   links: [
-    { id: 'telegram', label: 'TELEGRAM', value: '@ibroximjon', href: 'https://t.me/pymuhandis' },
+    { id: 'telegram', label: 'TELEGRAM', value: '@pymuhandis', href: 'https://t.me/pymuhandis' },
     {
       id: 'github',
       label: 'GITHUB',
