@@ -51,9 +51,9 @@ export const about = {
     {
       key: tx('now', 'hozir', 'сейчас'),
       value: tx(
-        'DOWO, an Uzbek voice AI call-center (team project)',
-        'DOWO, o‘zbekcha ovozli AI call-markaz (jamoaviy loyiha)',
-        'DOWO, голосовой AI call-центр на узбекском (командный проект)',
+        'DOWO, an Uzbek voice AI call-center: fine-tuning the TTS model, preparing and labeling data',
+        'DOWO, o‘zbekcha ovozli AI call-markaz: TTS modelini fine-tune qilish, data tayyorlash va labeling',
+        'DOWO, голосовой AI call-центр на узбекском: дообучение TTS-модели, подготовка и разметка данных',
       ),
       href: 'https://dowo.uz',
     },
@@ -101,13 +101,18 @@ export const projects: Project[] = [
     name: 'DOWO',
     href: 'https://dowo.uz',
     domain: 'dowo.uz',
-    role: tx('team project', 'jamoaviy loyiha', 'командный проект'),
+    role: tx('team project · in progress', 'jamoaviy loyiha · jarayonda', 'командный проект · в работе'),
     summary: tx(
       'Uzbek voice AI call-center: the agent listens, answers and speaks back in real time.',
       'O‘zbekcha ovozli AI call-markaz: agent tinglaydi, javob beradi va real vaqtda gapiradi.',
       'Голосовой AI call-центр на узбекском: агент слушает, отвечает и говорит в реальном времени.',
     ),
     points: [
+      tx(
+        'Most of my time goes here now: we are fine-tuning the Uzbek TTS model and preparing and labeling its training data. We launch once the voice quality is right.',
+        'Hozir asosiy vaqtim shunga ketyapti: o‘zbekcha TTS modelini fine-tune qilyapmiz, o‘qitish uchun datani tayyorlab, label qilyapmiz. Ovoz sifati kerakli darajaga yetgach ishga tushiramiz.',
+        'Сейчас основное время уходит сюда: дообучаем узбекскую TTS-модель, готовим и размечаем для неё данные. Запустим, когда качество голоса будет таким, как нужно.',
+      ),
       tx(
         'Fine-tuned the voice model on 2×T4 16 GB / 96 GB RAM, tested on an RTX 5080: clone CER 0.049 at 1.4 GB VRAM.',
         'Ovoz modelini 2×T4 16 GB / 96 GB RAM’da fine-tune qildim, RTX 5080’da sinadim: clone CER 0.049, 1.4 GB VRAM.',
@@ -187,6 +192,11 @@ export const projects: Project[] = [
         'HLS live preview, CPU/fallback provider failover, CI with lint, dependency audit and secret scan.',
         'HLS jonli ko‘rish, CPU/zaxira provayderga failover, lint, dependency audit va secret scan bilan CI.',
         'HLS live-превью, failover на CPU/резервного провайдера, CI с lint, аудитом зависимостей и поиском секретов.',
+      ),
+      tx(
+        'Next: V2V will use the TTS model from DOWO for Uzbek dubbing.',
+        'Keyingi qadam: o‘zbekcha dublyaj uchun V2V DOWO’ning TTS modelidan foydalanadi.',
+        'Дальше: для узбекского дубляжа V2V будет использовать TTS-модель из DOWO.',
       ),
     ],
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'CUDA', 'AWS EC2', 'Cloudflare'],
