@@ -97,41 +97,6 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: 'v2v',
-    name: 'V2V',
-    href: 'https://v2v.best',
-    domain: 'v2v.best',
-    role: tx('main developer · ~266 commits', 'asosiy dasturchi · ~266 commit', 'основной разработчик · ~266 коммитов'),
-    summary: tx(
-      'Uzbek AI video dubbing: speech-to-text, translation and voice synthesis in one pipeline.',
-      'O‘zbekcha AI video dublyaj: nutqdan matnga, tarjima va ovoz sintezi bitta pipeline’da.',
-      'AI-дубляж видео на узбекский: распознавание речи, перевод и синтез голоса в одном пайплайне.',
-    ),
-    points: [
-      tx(
-        'Moved STT (faster-whisper large-v3-turbo), translation (gpt-oss-20b) and TTS (CosyVoice2) onto our own GPU server.',
-        'STT (faster-whisper large-v3-turbo), tarjima (gpt-oss-20b) va TTS’ni (CosyVoice2) o‘z GPU serverimizga ko‘chirdim.',
-        'Перенёс STT (faster-whisper large-v3-turbo), перевод (gpt-oss-20b) и TTS (CosyVoice2) на собственный GPU-сервер.',
-      ),
-      tx(
-        'Picked gpt-oss-20b over Qwen3-4B and Gemma 3 12B by testing on 11 real payloads: 0.3–1.0 s per request.',
-        'gpt-oss-20b’ni Qwen3-4B va Gemma 3 12B bilan 11 ta real so‘rovda solishtirib tanladim: har biriga 0.3–1.0 s.',
-        'Выбрал gpt-oss-20b вместо Qwen3-4B и Gemma 3 12B по тесту на 11 реальных запросах: 0.3–1.0 с на запрос.',
-      ),
-      tx(
-        'Docker-free systemd services, a single-GPU-slot queue and a 2 GB RAM cap per model on a shared 7.7 GB server — a 33-request stress test ran with no OOM.',
-        'Docker’siz systemd servislar, bitta GPU slotli navbat va 7.7 GB umumiy serverda har modelga 2 GB RAM limiti — 33 so‘rovli stress testda OOM bo‘lmadi.',
-        'systemd-сервисы без Docker, очередь на один GPU-слот и лимит 2 GB RAM на модель на общем сервере 7.7 GB — стресс-тест на 33 запроса прошёл без OOM.',
-      ),
-      tx(
-        'HLS live preview, CPU/fallback provider failover, CI with lint, dependency audit and secret scan.',
-        'HLS jonli ko‘rish, CPU/zaxira provayderga failover, lint, dependency audit va secret scan bilan CI.',
-        'HLS live-превью, failover на CPU/резервного провайдера, CI с lint, аудитом зависимостей и поиском секретов.',
-      ),
-    ],
-    stack: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'CUDA', 'AWS EC2', 'Cloudflare'],
-  },
-  {
     id: 'dowo',
     name: 'DOWO',
     href: 'https://dowo.uz',
@@ -190,6 +155,41 @@ export const projects: Project[] = [
       ),
     ],
     stack: ['Python', 'LLMs', 'RAG'],
+  },
+  {
+    id: 'v2v',
+    name: 'V2V',
+    href: 'https://v2v.best',
+    domain: 'v2v.best',
+    role: tx('main developer · ~266 commits', 'asosiy dasturchi · ~266 commit', 'основной разработчик · ~266 коммитов'),
+    summary: tx(
+      'Uzbek AI video dubbing: speech-to-text, translation and voice synthesis in one pipeline.',
+      'O‘zbekcha AI video dublyaj: nutqdan matnga, tarjima va ovoz sintezi bitta pipeline’da.',
+      'AI-дубляж видео на узбекский: распознавание речи, перевод и синтез голоса в одном пайплайне.',
+    ),
+    points: [
+      tx(
+        'Moved STT (faster-whisper large-v3-turbo), translation (gpt-oss-20b) and TTS (CosyVoice2) onto our own GPU server.',
+        'STT (faster-whisper large-v3-turbo), tarjima (gpt-oss-20b) va TTS’ni (CosyVoice2) o‘z GPU serverimizga ko‘chirdim.',
+        'Перенёс STT (faster-whisper large-v3-turbo), перевод (gpt-oss-20b) и TTS (CosyVoice2) на собственный GPU-сервер.',
+      ),
+      tx(
+        'Picked gpt-oss-20b over Qwen3-4B and Gemma 3 12B by testing on 11 real payloads: 0.3–1.0 s per request.',
+        'gpt-oss-20b’ni Qwen3-4B va Gemma 3 12B bilan 11 ta real so‘rovda solishtirib tanladim: har biriga 0.3–1.0 s.',
+        'Выбрал gpt-oss-20b вместо Qwen3-4B и Gemma 3 12B по тесту на 11 реальных запросах: 0.3–1.0 с на запрос.',
+      ),
+      tx(
+        'Docker-free systemd services, a single-GPU-slot queue and a 2 GB RAM cap per model on a shared 7.7 GB server — a 33-request stress test ran with no OOM.',
+        'Docker’siz systemd servislar, bitta GPU slotli navbat va 7.7 GB umumiy serverda har modelga 2 GB RAM limiti — 33 so‘rovli stress testda OOM bo‘lmadi.',
+        'systemd-сервисы без Docker, очередь на один GPU-слот и лимит 2 GB RAM на модель на общем сервере 7.7 GB — стресс-тест на 33 запроса прошёл без OOM.',
+      ),
+      tx(
+        'HLS live preview, CPU/fallback provider failover, CI with lint, dependency audit and secret scan.',
+        'HLS jonli ko‘rish, CPU/zaxira provayderga failover, lint, dependency audit va secret scan bilan CI.',
+        'HLS live-превью, failover на CPU/резервного провайдера, CI с lint, аудитом зависимостей и поиском секретов.',
+      ),
+    ],
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'CUDA', 'AWS EC2', 'Cloudflare'],
   },
 ]
 
