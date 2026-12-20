@@ -324,7 +324,6 @@ export const contact = {
       value: 'ibroximjon-isroilov',
       href: 'https://www.linkedin.com/in/ibroximjon-isroilov-96945536b/',
     },
-    { key: 'resume', value: 'resume.pdf', href: '/resume.pdf' },
   ],
 }
 
