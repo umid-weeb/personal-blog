@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ibroximjon Isroilov — CV</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 9.6pt/1.42 "Helvetica Neue", Arial, sans-serif; color: #1d232b; }
+  a { color: inherit; text-decoration: none; }
+  header { border-bottom: 1.5pt solid #1d232b; padding-bottom: 7pt; margin-bottom: 9pt; }
+  h1 { font-size: 22pt; letter-spacing: .5pt; margin: 0; }
+  .role { font-size: 11pt; color: #0a7ea4; font-weight: 600; margin-top: 2pt; }
+  .contact { margin-top: 5pt; color: #4a5560; font-size: 9pt; }
+  .contact span + span::before { content: "·"; margin: 0 6pt; color: #9aa4ae; }
+  h2 { font-size: 9.5pt; letter-spacing: 1.2pt; text-transform: uppercase; margin: 11pt 0 5pt;
+       padding-bottom: 2pt; border-bottom: .6pt solid #c9d1d9; }
+  p { margin: 0; }
+  .item { margin-bottom: 7pt; break-inside: avoid; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .head b { font-size: 10.2pt; }
+  .head .meta { color: #4a5560; font-size: 8.8pt; white-space: nowrap; }
+  .sub { color: #0a7ea4; font-size: 9pt; margin-top: 1pt; }
+  ul { margin: 3pt 0 0; padding-left: 12pt; }
+  li { margin: 1.2pt 0; }
+  .stack { color: #4a5560; font-size: 8.6pt; margin-top: 2pt; }
+  .skills { display: grid; grid-template-columns: 92pt 1fr; row-gap: 2.5pt; }
+  .skills b { font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>IBROXIMJON ISROILOV</h1>
+  <div class="role">Backend &amp; AI Engineer · DevOps</div>
+  <div class="contact">
+    <span>Tashkent, Uzbekistan</span>
+    <span><a href="https://ibroximjon.uz">ibroximjon.uz</a></span>
+    <span><a href="https://t.me/pymuhandis">t.me/pymuhandis</a></span>
+    <span><a href="https://github.com/umid-weeb">github.com/umid-weeb</a></span>
+    <span><a href="https://www.linkedin.com/in/ibroximjon-isroilov-96945536b/">linkedin.com/in/ibroximjon-isroilov</a></span>
+  </div>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p>I build Python backends and AI pipelines for speech recognition, translation and voice synthesis, and run them on our own GPU servers. I handle the DevOps side myself: systemd services, GPU scheduling, memory limits, CI and load tests. Right now I am fine-tuning an Uzbek TTS model for DOWO.</p>
+</section>
+
+<section>
+  <h2>Experience &amp; projects</h2>
+
+  <div class="item">
+    <div class="head"><b>DOWO — Uzbek voice AI call-center</b><span class="meta">Team project · in progress</span></div>
+    <div class="sub"><a href="https://dowo.uz">dowo.uz</a> · an AI operator that answers calls in Uzbek in real time</div>
+    <ul>
+      <li>Fine-tuning the Uzbek TTS model and preparing and labeling its training data; launch follows once voice quality is right.</li>
+      <li>Fine-tuned the voice model on 2×T4 16 GB / 96 GB RAM and tested it on an RTX 5080: clone CER 0.049 at 1.4 GB VRAM.</li>
+      <li>Silero VAD (ONNX) for barge-in and resume; text kept in sync with the voice; stable on mixed Uzbek–Russian speech.</li>
+      <li>Wrote 100 checks across 7 new test files.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="head"><b>V2V — AI video dubbing into Uzbek</b><span class="meta">Main developer · ~266 commits</span></div>
+    <div class="sub"><a href="https://v2v.best">v2v.best</a> · speech-to-text → translation → voice synthesis</div>
+    <ul>
+      <li>Moved STT (faster-whisper large-v3-turbo), translation (gpt-oss-20b) and TTS (CosyVoice2) onto our own GPU server.</li>
+      <li>Chose gpt-oss-20b over Qwen3-4B and Gemma 3 12B after testing on 11 real payloads: 0.3–1.0 s per request.</li>
+      <li>Docker-free systemd services, a single-GPU-slot queue and a 2 GB RAM cap per model on a shared 7.7 GB server; a 33-request stress test ran with no OOM.</li>
+      <li>HLS live preview, CPU / fallback-provider failover, and CI with lint, dependency audit and secret scan.</li>
+    </ul>
+    <div class="stack">Python · FastAPI · PostgreSQL · Redis · CUDA · AWS EC2 · Cloudflare</div>
+  </div>
+
+  <div class="item">
+    <div class="head"><b>OsonSlayd — AI presentations from documents</b><span class="meta"><a href="https://osonslayd.uz">osonslayd.uz</a></span></div>
+    <ul>
+      <li>Multi-LLM orchestration over 10+ providers with a planner / builder split: strong models plan, cheaper models build.</li>
+      <li>API key pooling with failover; RAG over the user's uploaded documents.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="head"><b>SlaydTop — Telegram bot</b><span class="meta">Freelance · 75K users</span></div>
+    <ul>
+      <li>Telegram bot used by 75 thousand people: students and teachers get finished presentations, 3D presentations, video lessons, independent work and reports as PDF or DOCX/PPTX.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="head"><b>PDP Academy — C++ &amp; algorithms mentor</b><span class="meta">Teaching</span></div>
+    <ul>
+      <li>Taught C++ and algorithms to 35 students; 27 of them (77%) won grants.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <div class="skills">
+    <b>Backend</b><span>Python, FastAPI, PostgreSQL, Redis, Telegram Bot API, REST APIs</span>
+    <b>AI / ML</b><span>TTS fine-tuning, data preparation &amp; labeling, faster-whisper, CosyVoice2, Silero VAD, ONNX, LLM evaluation &amp; selection, multi-LLM orchestration, RAG</span>
+    <b>DevOps</b><span>Linux, systemd, CUDA / GPU servers, AWS EC2, Cloudflare, CI (lint, dependency audit, secret scan), load testing</span>
+    <b>Core</b><span>C++, algorithms &amp; data structures</span>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="head"><b>PDP University — Software Engineering (AI/ML)</b><span class="meta">100% grant</span></div>
+</section>
+</body>
+</html>

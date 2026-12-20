@@ -244,3 +244,12 @@ site again.
   library, not from this code, and cannot be fixed here without patching a
   dependency. It is a warning, not an error, and nothing is recreated at
   runtime.
+
+## CV
+
+`resume/cv.html` is the source of the one-page CV served at
+`/Ibroximjon-Isroilov-CV.pdf`. After editing it, regenerate the PDF:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer --print-to-pdf=public/Ibroximjon-Isroilov-CV.pdf "file://$PWD/resume/cv.html"
+```
