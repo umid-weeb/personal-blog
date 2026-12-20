@@ -39,7 +39,7 @@ interface ShellProps {
 export function PageShell({ children, home = false, canEnterWorld = false }: ShellProps) {
   const { theme, toggle } = useTheme()
   const { language, setLanguage } = useLanguage()
-  const anchor = (id: string) => (home ? `#${id}` : `/#${id}`)
+  const anchor = (id: string) => (home ? `#${id}` : `${routes.portfolio}#${id}`)
 
   return (
     <div className="tp" data-theme={theme}>
@@ -48,7 +48,7 @@ export function PageShell({ children, home = false, canEnterWorld = false }: She
       </a>
       <header className="tp-head">
         <div className="tp-wrap tp-head__row">
-          <Link className="tp-mark" to={routes.home}>
+          <Link className="tp-mark" to={routes.portfolio}>
             {identity.handle}
             <span className="tp-caret" aria-hidden>
               _

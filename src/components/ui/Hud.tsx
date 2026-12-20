@@ -45,7 +45,7 @@ export function Hud() {
       </header>
 
       <div className={`hud-tools${overlayOpen ? ' is-hidden' : ''}`}>
-        <Link className="hud-btn" to={routes.home}>
+        <Link className="hud-btn" to={routes.portfolio}>
           <span aria-hidden>←</span>
           <span className="hud-btn__label">{copy.portfolio.replace('← ', '')}</span>
         </Link>

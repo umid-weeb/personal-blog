@@ -2,12 +2,15 @@
 
 Personal site and blog of Ibroximjon Isroilov — backend & AI engineer.
 
-`/` is a single reading column in a terminal style: about, projects, numbers,
-skills, latest posts and contact, in Uzbek, English and Russian, with a dark
-and a light theme. It is the front door on every device.
+On a desktop, `/` opens the station's boot screen with two doors: the 3D
+demo tour (walk the station as a small robot) and the portfolio. On a phone,
+`/` is the portfolio page straight away, and the renderer is never
+downloaded.
 
-The older 3D station is still here as an optional demo at `/world`; its
-renderer is lazy-loaded and never downloaded unless somebody opens it.
+The portfolio page (`/portfolio`) is a single reading column in a terminal
+style: about, projects, numbers, skills, latest posts and contact, in
+English, Uzbek and Russian, with a dark and a light theme. Every visit opens
+in English.
 
 The write-ups live at `/blog`, with a URL per article.
 
@@ -15,7 +18,8 @@ The write-ups live at `/blog`, with a URL per article.
 
 | Route         | What it is                                                   |
 | ------------- | ------------------------------------------------------------ |
-| `/`           | The portfolio page, on every device                           |
+| `/`           | Desktop: boot screen (demo tour or portfolio). Phone: the page |
+| `/portfolio`  | The portfolio page, on every device                           |
 | `/world`      | The 3D demo, explicitly, on any device                        |
 | `/blog`       | Every write-up                                                |
 | `/blog/:slug` | One write-up                                                  |

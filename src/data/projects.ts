@@ -1,9 +1,10 @@
 /**
- * The seven exhibits in the PROJECTS bay.
+ * The exhibits in the PROJECTS bay.
  *
  * Data only — nothing here knows it will be rendered as a hologram. The
- * monolith in the world, the panel that opens over it and the accessible
- * fallback list all read from this one array.
+ * monolith in the world, the panel that opens over it and the bay list all
+ * read from this one array. uz/ru copy lives in LanguageContext under
+ * `project:<id>:category` and `project:<id>:description`.
  */
 export interface Project {
   id: string
@@ -19,69 +20,63 @@ export interface Project {
   /** Present ⇒ the panel renders VIEW LIVE PROJECT. */
   url?: string
   domain?: string
+  /** Shown in place of a live link when there is no public URL. */
+  availability?: string
   /** Drives the hologram's light and the panel's accent. */
   accent: string
 }
 
 export const projects: Project[] = [
   {
-    id: 'turon',
+    id: 'dowo',
     index: '01',
-    name: 'Turon Kafesi',
-    category: 'Food Delivery / Telegram Mini App',
+    name: 'DOWO',
+    category: 'Uzbek voice AI call-center · team project · in progress',
     description:
-      'A digital ordering and food delivery platform built for Turon Kafesi. The platform brings the cafe menu, food ordering and delivery experience into a simple and accessible digital interface. Customers can browse available meals, fast food, pizza, drinks and desserts, select products, build an order and request delivery without relying on manual phone-based ordering. The system is designed around a Telegram Mini App experience, making the ordering process fast and familiar for local customers while providing a foundation for future order management, delivery tracking and business automation.',
-    technologies: [
-      'Telegram Mini Apps',
-      'Telegram Bot API',
-      'Node.js',
-      'JavaScript',
-      'Web App',
-    ],
-    image: '/projects/turon.png',
-    accent: '#ef2b2d',
+      'An AI operator that answers calls in Uzbek: it listens, replies and speaks back in real time. Most of my time goes here now. We are fine-tuning the Uzbek TTS model and preparing and labeling its training data, and we launch once the voice quality is right. I fine-tuned the voice model on 2×T4 16 GB with 96 GB RAM and tested it on an RTX 5080: clone CER 0.049 at 1.4 GB VRAM. Silero VAD (ONNX) handles barge-in and resume, the text stays in sync with the voice, and it holds up on mixed Uzbek–Russian speech. 100 checks in 7 new test files.',
+    technologies: ['Python', 'PyTorch', 'TTS fine-tuning', 'Silero VAD', 'ONNX', 'CUDA'],
+    image: '/projects/dowo.png',
+    url: 'https://dowo.uz',
+    domain: 'dowo.uz',
+    accent: '#3d7bff',
   },
-
   {
-    id: 'pyzone',
+    id: 'osonslayd',
     index: '02',
-    name: 'Pyzone.uz',
-    category: 'Online Compiler / Developer Platform',
+    name: 'OsonSlayd',
+    category: 'AI presentations from documents',
     description:
-      'A professional online code editor and compiler designed for developers and programming learners. Pyzone.uz allows users to write, execute and test code directly from the browser without installing additional development software. The platform supports multiple programming languages including Python, JavaScript, C++, Java and Go, providing an accessible environment for experimenting with code and seeing execution results instantly. The project focuses on making development and programming practice available from any modern device through a fast, browser-based coding experience.',
-    technologies: [
-      'Vue.js',
-      'Node.js',
-      'Express.js',
-      'MongoDB',
-      'Online Code Execution',
-      'WebSocket',
-    ],
-    image: '/projects/pyzone.png',
-    url: 'https://pyzone.uz',
-    domain: 'pyzone.uz',
-    accent: '#39e75f',
+      'Turns a topic or your documents into a presentation or a written paper. Under the hood, multi-LLM orchestration runs over 10+ providers: strong models plan, cheaper models build. API keys are pooled with failover, and RAG works over the uploaded documents.',
+    technologies: ['Python', 'LLMs', 'RAG', 'Multi-provider failover'],
+    image: '/projects/osonslayd.png',
+    url: 'https://osonslayd.uz',
+    domain: 'osonslayd.uz',
+    accent: '#5ad1ff',
   },
-
   {
-    id: 'pyzone-zone',
+    id: 'v2v',
     index: '03',
-    name: 'Pyzone Zone',
-    category: 'Algorithmic Problem Solving Platform',
+    name: 'V2V',
+    category: 'Uzbek AI video dubbing · main developer',
     description:
-      'An algorithmic problem-solving platform developed as part of the Pyzone ecosystem. Pyzone Zone provides a structured environment where programmers can solve algorithmic and programming problems, submit their solutions and evaluate their results through an online judge system. The platform is focused on developing problem-solving skills, algorithmic thinking and practical programming ability through challenges with different levels of difficulty. It provides the foundation for features such as problem categories, solution evaluation, user progress, ratings, contests and competitive programming workflows.',
-    technologies: [
-      'Vue.js',
-      'Node.js',
-      'Express.js',
-      'MongoDB',
-      'Online Judge',
-      'Code Execution',
-    ],
-    image: '/projects/pyzone-zone.png',
-    url: 'https://pyzone.uz/zone',
-    domain: 'pyzone.uz/zone',
-    accent: '#39e75f',
+      'Dubs video into Uzbek: speech-to-text, translation and voice synthesis in one pipeline. I am the main developer (~266 commits). I moved STT (faster-whisper large-v3-turbo), translation (gpt-oss-20b, picked over Qwen3-4B and Gemma 3 12B on 11 real payloads, 0.3–1.0 s) and TTS (CosyVoice2) onto our own GPU server. Docker-free systemd services, a single-GPU-slot queue and a 2 GB RAM cap per model keep it inside a shared 7.7 GB server; a 33-request stress test ran with no OOM. HLS live preview, CPU/fallback failover, and CI with lint, dependency audit and secret scan. Next, V2V will use the TTS model from DOWO for Uzbek dubbing.',
+    technologies: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'CUDA', 'AWS EC2', 'Cloudflare'],
+    image: '/projects/v2v.png',
+    url: 'https://v2v.best',
+    domain: 'v2v.best',
+    accent: '#ff3b47',
+  },
+  {
+    id: 'slaydtop',
+    index: '04',
+    name: 'SlaydTop bot',
+    category: 'Telegram bot · freelance · 75K users',
+    description:
+      'A Telegram bot used by 75 thousand people, built as freelance work. Students and teachers pick a task and get a finished file back: presentations, 3D presentations, an animated ending, professional slides, video lessons, independent work and reports. Results come as PDF, or as DOCX/PPTX for editing.',
+    technologies: ['Telegram Bot API', 'AI generation', 'PDF / DOCX / PPTX'],
+    image: '/projects/slaydtop.png',
+    availability: 'AVAILABLE ON TELEGRAM',
+    accent: '#2aabee',
   },
 ]
 

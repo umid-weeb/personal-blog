@@ -64,6 +64,7 @@ export function articleSlug(pathname: string) {
 
 export const routes = {
   home: '/',
+  portfolio: '/portfolio',
   world: '/world',
   blog: '/blog',
   article: (slug: string) => `/blog/${slug}`,

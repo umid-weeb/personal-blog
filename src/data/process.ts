@@ -8,32 +8,32 @@ export interface ProcessStep {
 export const processSteps: ProcessStep[] = [
   {
     n: '01',
-    title: 'Idea',
-    body: 'Work out what is actually being built and who it is for, before a line of it exists.',
+    title: 'Problem',
+    body: 'Start from what the user needs to hear, read or get back, and how fast.',
   },
   {
     n: '02',
-    title: 'Architecture',
-    body: 'Decide the data model, the boundaries and the stack. This is the part that is expensive to change later.',
+    title: 'Data',
+    body: 'Collect, clean and label the data. For DOWO’s Uzbek TTS this is most of the work.',
   },
   {
     n: '03',
-    title: 'Development',
-    body: 'Frontend and backend together, against real data, in increments that always run.',
+    title: 'Model choice',
+    body: 'Test candidates on real payloads from the product, measuring quality and latency in the same run.',
   },
   {
     n: '04',
-    title: 'Integration',
-    body: 'Wire in the outside world — third-party APIs, messaging, AI services, and the automation that removes manual steps.',
+    title: 'Backend',
+    body: 'Wrap the models in Python services with queues, limits and a fallback path.',
   },
   {
     n: '05',
     title: 'Deployment',
-    body: 'A real server on a real domain: Nginx, SSL, process management. Undeployed is unfinished.',
+    body: 'Run it on our own GPU servers with systemd, RAM caps and CI checks.',
   },
   {
     n: '06',
-    title: 'Improvement',
-    body: 'Watch it under real usage and keep going — performance, edge cases, and what nobody could specify up front.',
+    title: 'Stress test',
+    body: 'Load it before launch. V2V ran a 33-request stress test with no OOM.',
   },
 ]

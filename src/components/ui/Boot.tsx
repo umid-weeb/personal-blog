@@ -117,8 +117,8 @@ export function Boot() {
             </svg>
           </button>
 
-          <Link className="boot-read" to={routes.home}>
-            {copy.portfolio}
+          <Link className="boot-read" to={routes.portfolio}>
+            {copy.openPortfolio}
           </Link>
         </div>
 

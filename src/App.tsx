@@ -26,34 +26,35 @@ const World = lazy(() => import('@/components/world/World'))
 /**
  * Four routes.
  *
- *   /            the portfolio page, on every device
+ *   /            desktop: boot screen (demo tour or portfolio); touch: the page
+ *   /portfolio   the portfolio page, on every device
  *   /world       the 3D demo, explicitly, on any device
  *   /blog        the write-ups
  *   /blog/:slug  one write-up
  *
- * The page is the site everywhere: a recruiter reaches the content faster by
- * reading it than by walking a station. The world is an optional demo.
+ * A phone reaches the content faster by reading it than by walking a station
+ * on a small screen, so touch devices skip the boot screen.
  */
 function Routes() {
   const pathname = usePathname()
-  const { hasWebGL } = useWorld()
+  const { hasWebGL, isTouch } = useWorld()
 
   const slug = articleSlug(pathname)
-  const worldAvailable = hasWebGL
 
   useDocumentTitle(pathname, slug)
 
   if (slug) return <BlogArticle slug={slug} />
   if (pathname === routes.blog) return <BlogIndex />
 
-  /* The page is the front door on every device; the station is opt-in. */
-  if (pathname !== routes.world) return <Home canEnterWorld={worldAvailable} />
+  if (pathname === routes.portfolio) return <Home canEnterWorld={hasWebGL} />
 
-  if (!worldAvailable) {
-    /* Someone who asked for /world without a context should not get a blank
-       page — send them home and leave no dead entry in the history. */
-    navigate(routes.home, { replace: true })
-    return <Home canEnterWorld={false} />
+  /* `/` on a desktop opens the station's boot screen, which offers both
+     doors: the demo tour and the portfolio. A phone, or anything without
+     WebGL, gets the portfolio page straight away. */
+  const wantsWorld = pathname === routes.world || (pathname === routes.home && !isTouch)
+  if (!wantsWorld || !hasWebGL) {
+    if (pathname === routes.world && !hasWebGL) navigate(routes.home, { replace: true })
+    return <Home canEnterWorld={hasWebGL} />
   }
 
   return <WorldExperience />

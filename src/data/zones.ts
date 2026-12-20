@@ -41,7 +41,7 @@ function onRing(index: number, total: number, radius = RING) {
 
 const order: Array<Omit<Zone, 'position' | 'rotation'>> = [
   { id: 'about', label: 'ABOUT', caption: 'IDENTITY', radius: 7, accent: '#5ad1ff' },
-  { id: 'projects', label: 'PROJECTS', caption: '07 EXHIBITS', radius: 11, accent: '#7dffb0' },
+  { id: 'projects', label: 'PROJECTS', caption: '04 EXHIBITS', radius: 11, accent: '#7dffb0' },
   { id: 'skills', label: 'SKILLS', caption: 'SYSTEMS', radius: 7, accent: '#ffd36e' },
   { id: 'experience', label: 'EXPERIENCE', caption: 'MISSION LOG', radius: 7, accent: '#ff9bd2' },
   { id: 'process', label: 'PROCESS', caption: 'IDEA → PRODUCTION', radius: 7, accent: '#c4a4ff' },

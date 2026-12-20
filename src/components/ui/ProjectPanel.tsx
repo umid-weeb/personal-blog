@@ -74,7 +74,11 @@ export function ProjectPanel() {
               </svg>
             </a>
           ) : (
-            <p className="exhibit-private">{copy.noPublicDeployment}</p>
+            <p className="exhibit-private">
+              {project.availability
+                ? t(`project:${project.id}:availability`, project.availability)
+                : copy.noPublicDeployment}
+            </p>
           )}
 
           <button type="button" className="btn" onClick={closeProject}>

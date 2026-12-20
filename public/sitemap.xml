@@ -7,6 +7,12 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://ibroximjon.uz/portfolio</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://ibroximjon.uz/blog</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -19,25 +25,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ibroximjon.uz/blog/availability-is-concurrency</loc>
+    <loc>https://ibroximjon.uz/blog/three-models-one-small-server</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ibroximjon.uz/blog/notifications-are-state</loc>
-    <lastmod>2026-09-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://ibroximjon.uz/blog/making-a-catalogue-feel-expensive</loc>
-    <lastmod>2026-09-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://ibroximjon.uz/blog/running-it-after-launch</loc>
+    <loc>https://ibroximjon.uz/blog/choosing-a-translation-model</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

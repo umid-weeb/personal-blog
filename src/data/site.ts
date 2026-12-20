@@ -13,26 +13,18 @@ export const site = {
 
 export const about = {
   heading: 'IBROXIMJON',
-  role: 'Software Engineer',
+  role: 'Backend & AI Engineer',
   statement:
-    'I build digital products, web applications, systems and interactive experiences.',
-  body: 'I work across frontend, backend, databases, APIs, infrastructure, automation and AI integrations.',
-  closing: ["I don't just write code.", 'I build complete products.'],
-  disciplines: [
-    'Frontend',
-    'Backend',
-    'Databases',
-    'APIs',
-    'Infrastructure',
-    'Automation',
-    'AI Integration',
-  ],
+    'I write Python backends and AI pipelines for speech recognition, translation and voice synthesis.',
+  body: 'I run them on our own GPU servers and handle the DevOps myself. Right now most of my time goes to DOWO’s Uzbek TTS model.',
+  closing: ['Software Engineering (AI/ML) at PDP University.', 'Full grant.'],
+  disciplines: ['Python', 'FastAPI', 'Speech AI', 'LLMs', 'RAG', 'CUDA', 'DevOps'],
 } as const
 
 export const contact = {
-  heading: 'Have an idea?',
-  sub: "Let's build it.",
-  body: 'Open for product work, client projects and long-running collaborations.',
+  heading: 'Hiring?',
+  sub: 'Let’s talk.',
+  body: 'Open to backend, AI and DevOps roles.',
   /* Only links that already existed in this repository. Nothing invented. */
   links: [
     { id: 'telegram', label: 'TELEGRAM', value: '@pymuhandis', href: 'https://t.me/pymuhandis' },
@@ -42,7 +34,13 @@ export const contact = {
       value: 'github.com/umid-weeb',
       href: 'https://github.com/umid-weeb',
     },
-    { id: 'web', label: 'WEB', value: 'ibroximjon.uz', href: 'https://ibroximjon.uz' },
+    {
+      id: 'linkedin',
+      label: 'LINKEDIN',
+      value: 'ibroximjon-isroilov',
+      href: 'https://www.linkedin.com/in/ibroximjon-isroilov-96945536b/',
+    },
+    { id: 'web', label: 'WEB', value: 'ibroximjon.uz', href: 'https://ibroximjon.uz/portfolio' },
   ],
 } as const
 
@@ -52,5 +50,5 @@ export const lab = {
   caption: 'FIELD NOTES',
   /* Shown only when no articles are filed. */
   status: 'COMING SOON',
-  body: 'Write-ups on the systems behind these projects — the decisions, the constraints, and the parts that only show up in production.',
+  body: 'Notes on the systems behind these projects.',
 } as const

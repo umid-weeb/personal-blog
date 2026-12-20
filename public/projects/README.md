@@ -1,31 +1,19 @@
 # Project screenshots
 
-These are the screenshots currently used by the project catalog.
+The plates mapped onto the holograms in the world's projects bay and shown
+in each project's panel. Referenced from `src/data/projects.ts`.
 
-| File                   | Project      | Live site       |
-| ---------------------- | ------------ | --------------- |
-| `turon.png`            | Turon Kafesi | —               |
-| `pyzone.png`            | Pyzone.uz    | pyzone.uz       |
-| `pyzone-zone.png`       | Pyzone Zone  | pyzone.uz/zone  |
+| File            | Project       | Source                         |
+| --------------- | ------------- | ------------------------------ |
+| `dowo.png`      | DOWO          | dowo.uz home page              |
+| `osonslayd.png` | OsonSlayd     | osonslayd.uz home page         |
+| `v2v.png`       | V2V           | v2v.best dubbing page          |
+| `slaydtop.png`  | SlaydTop bot  | the bot's menu in Telegram     |
 
 ## What the file should be
 
-- **Format:** PNG. Keep the filename and extension — the paths are referenced
-  from `src/data/projects.ts`.
-- **Aspect ratio:** 16:10. The placeholders are 1760 × 1100. The exhibit
-  hologram in the world uses a 16:10 plane, so a very different ratio will
-  letterbox there.
-- **Size:** under ~150 KB each. All seven are loaded when the station builds,
-  because each one is mapped onto its hologram in the projects bay.
+- **Format:** PNG, 16:10, 1760 × 1100. A very different ratio letterboxes on
+  the hologram plane.
+- **Size:** under ~175 KB each. Every plate loads when the station builds.
 
-Producing one from a screenshot:
-
-```bash
-cp screenshot.png public/projects/turon.png
-```
-
-## Adding an eighth project
-
-Add an entry to `projects` in `src/data/projects.ts` and drop its image here.
-The exhibit in the bay, the arc it stands on, the panel, the bay directory and
-the written fallback all read from that one array.
+To replace one, overwrite the file. No code change is needed.

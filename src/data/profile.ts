@@ -201,6 +201,29 @@ export const projects: Project[] = [
     ],
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'CUDA', 'AWS EC2', 'Cloudflare'],
   },
+  {
+    id: 'slaydtop',
+    name: 'SlaydTop bot',
+    role: tx('freelance · 75K users', 'frilans · 75 ming foydalanuvchi', 'фриланс · 75 тыс. пользователей'),
+    summary: tx(
+      'A Telegram bot used by 75 thousand people for school and university work.',
+      '75 ming kishi o‘qish uchun foydalanadigan Telegram bot.',
+      'Telegram-бот для учёбы, которым пользуются 75 тысяч человек.',
+    ),
+    points: [
+      tx(
+        'Students and teachers pick a task and get a finished file: presentations, 3D presentations, video lessons, independent work and reports.',
+        'Talaba va ustozlar vazifani tanlab, tayyor fayl oladi: taqdimot, 3D taqdimot, video dars, mustaqil ish va referat.',
+        'Студенты и преподаватели выбирают задачу и получают готовый файл: презентацию, 3D-презентацию, видеоурок, самостоятельную работу или реферат.',
+      ),
+      tx(
+        'Files come as PDF, or as DOCX/PPTX for editing.',
+        'Fayllar PDF ko‘rinishida yoki tahrirlash uchun DOCX/PPTX’da keladi.',
+        'Файлы приходят в PDF или в DOCX/PPTX для правки.',
+      ),
+    ],
+    stack: ['Telegram Bot API', 'AI generation', 'PDF / DOCX / PPTX'],
+  },
 ]
 
 export interface Figure {
@@ -213,6 +236,7 @@ export const figures: Figure[] = [
   { value: '~266', label: tx('commits on V2V', 'V2V’dagi commitlar', 'коммитов в V2V') },
   { value: '0', label: tx('OOM crashes in a 33-request stress test', '33 so‘rovli stress testda OOM', 'OOM в стресс-тесте на 33 запроса') },
   { value: '0.049', label: tx('voice clone CER (DOWO)', 'ovoz klon CER (DOWO)', 'CER клона голоса (DOWO)') },
+  { value: '75K', label: tx('people use the SlaydTop Telegram bot', 'kishi SlaydTop Telegram botidan foydalanadi', 'человек пользуются Telegram-ботом SlaydTop') },
   { value: '10+', label: tx('LLM providers orchestrated', 'boshqarilgan LLM provayderlar', 'LLM-провайдеров в оркестрации') },
   { value: '27 / 35', label: tx('students I mentored won grants', 'men o‘qitgan o‘quvchilar grant yutdi', 'моих студентов выиграли гранты') },
 ]
@@ -230,6 +254,7 @@ export const skills: SkillGroup[] = [
       { name: 'FastAPI', where: 'V2V' },
       { name: 'PostgreSQL', where: 'V2V' },
       { name: 'Redis', where: 'V2V' },
+      { name: 'Telegram Bot API', where: 'SlaydTop' },
     ],
   },
   {
