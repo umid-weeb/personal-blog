@@ -2,37 +2,35 @@
 slug: choosing-a-translation-model
 title: Picking a translation model with real payloads
 project: V2V
-summary: Three candidate models, eleven real requests from the product, one winner — gpt-oss-20b at 0.3–1.0 s per request.
+summary: Three candidate models tested on eleven real requests from the product. gpt-oss-20b won at 0.3–1.0 s per request.
 status: published
 tags: [LLM, Evaluation, Python]
 ---
 
-Translation sits in the middle of V2V's pipeline: speech-to-text hands it a
-transcript, and voice synthesis is waiting for what it returns. So the model
-has to be good *and* fast enough not to stall the steps around it.
+Translation sits in the middle of V2V's pipeline. Speech-to-text hands it a
+transcript, and voice synthesis waits for what it returns, so the model has
+to be good and fast enough not to hold up the steps around it.
 
 ## The candidates
 
 I compared three models:
 
-- **Qwen3-4B**
-- **Gemma 3 12B**
-- **gpt-oss-20b**
+- Qwen3-4B
+- Gemma 3 12B
+- gpt-oss-20b
 
-## Test on what the product actually sends
+## Testing on real payloads
 
-Instead of a benchmark set, I tested on **11 real payloads** — the kind of
-text the pipeline really produces. A model that wins on clean sentences can
-still lose on a noisy transcript, and the transcript is what it will see in
-production.
+I tested them on 11 real payloads, the same kind of text the pipeline
+produces, instead of a public benchmark set. Transcripts from real videos are
+what the model will see in production.
 
 ## The result
 
-**gpt-oss-20b** won, at **0.3–1.0 s per request**. That is fast enough that
-translation is not the step anyone waits on.
+gpt-oss-20b won, at 0.3–1.0 s per request.
 
-## What I would keep doing
+## What I would do again
 
-- Choose with the product's own inputs, not a generic dataset.
-- Measure latency in the same run as quality — a model that is right but
-  slow is still the wrong choice for a step in the middle of a pipeline.
+- Choose with the product's own inputs.
+- Measure latency in the same run as quality. A step in the middle of a
+  pipeline has to be fast as well as right.

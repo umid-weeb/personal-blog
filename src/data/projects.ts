@@ -33,8 +33,8 @@ export const projects: Project[] = [
     name: 'DOWO',
     category: 'Uzbek voice AI call-center · team project · in progress',
     description:
-      'An AI operator that answers calls in Uzbek: it listens, replies and speaks back in real time. Most of my time goes here now. We are fine-tuning the Uzbek TTS model and preparing and labeling its training data, and we launch once the voice quality is right. I fine-tuned the voice model on 2×T4 16 GB with 96 GB RAM and tested it on an RTX 5080: clone CER 0.049 at 1.4 GB VRAM. Silero VAD (ONNX) handles barge-in and resume, the text stays in sync with the voice, and it holds up on mixed Uzbek–Russian speech. 100 checks in 7 new test files.',
-    technologies: ['Python', 'PyTorch', 'TTS fine-tuning', 'Silero VAD', 'ONNX', 'CUDA'],
+      'An AI operator that answers calls in Uzbek: it listens, replies and speaks back in real time. Most of my time goes here now: we are fine-tuning the Uzbek TTS model and preparing and labeling its training data, and we launch once the voice quality is right. I fine-tuned the voice model on 2×T4 16 GB with 96 GB RAM and tested it on an RTX 5080: clone CER 0.049 at 1.4 GB VRAM. Silero VAD (ONNX) handles barge-in and resume, the text stays in sync with the voice, and it holds up on mixed Uzbek–Russian speech. 100 checks in 7 new test files.',
+    technologies: ['Python', 'TTS fine-tuning', 'Silero VAD', 'ONNX', 'CUDA'],
     image: '/projects/dowo.png',
     url: 'https://dowo.uz',
     domain: 'dowo.uz',
@@ -72,7 +72,7 @@ export const projects: Project[] = [
     name: 'SlaydTop bot',
     category: 'Telegram bot · freelance · 75K users',
     description:
-      'A Telegram bot used by 75 thousand people, built as freelance work. Students and teachers pick a task and get a finished file back: presentations, 3D presentations, an animated ending, professional slides, video lessons, independent work and reports. Results come as PDF, or as DOCX/PPTX for editing.',
+      'A Telegram bot used by 75 thousand people, built as freelance work. Students and teachers pick a task and get a finished file back: presentations, 3D presentations, an animated ending, professional slides, video lessons, independent work and reports. Files come as PDF, or as DOCX/PPTX for editing.',
     technologies: ['Telegram Bot API', 'AI generation', 'PDF / DOCX / PPTX'],
     image: '/projects/slaydtop.png',
     availability: 'AVAILABLE ON TELEGRAM',

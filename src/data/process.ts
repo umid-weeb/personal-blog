@@ -9,7 +9,7 @@ export const processSteps: ProcessStep[] = [
   {
     n: '01',
     title: 'Problem',
-    body: 'Start from what the user needs to hear, read or get back, and how fast.',
+    body: 'Work out what the user needs to hear, read or get back, and how fast.',
   },
   {
     n: '02',
@@ -19,7 +19,7 @@ export const processSteps: ProcessStep[] = [
   {
     n: '03',
     title: 'Model choice',
-    body: 'Test candidates on real payloads from the product, measuring quality and latency in the same run.',
+    body: 'Test candidates on real payloads from the product and measure quality and latency in the same run.',
   },
   {
     n: '04',

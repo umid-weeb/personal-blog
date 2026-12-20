@@ -8,7 +8,7 @@ export const site = {
   origin: 'https://ibroximjon.uz',
   title: 'Ibroximjon Isroilov — Backend & AI Engineer',
   description:
-    'Ibroximjon Isroilov — backend & AI engineer. Python, FastAPI, speech AI (STT/TTS), LLMs and DevOps. Main developer of V2V, an Uzbek AI video dubbing platform.',
+    'Ibroximjon Isroilov — backend & AI engineer. Python backends, speech AI (STT/TTS), LLMs and DevOps. Fine-tuning an Uzbek TTS model for DOWO; main developer of V2V, an Uzbek AI video dubbing platform.',
 } as const
 
 export const about = {

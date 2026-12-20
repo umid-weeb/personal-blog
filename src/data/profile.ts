@@ -19,9 +19,9 @@ export const identity = {
   role: tx('backend & ai engineer', 'backend va ai muhandis', 'backend и ai инженер'),
   prompt: tx('whoami', 'whoami', 'whoami'),
   intro: tx(
-    'I write Python backends and AI pipelines for speech recognition, translation and voice synthesis, and I run them on my own GPU servers.',
-    'Nutqni tanish, tarjima va ovoz sintezi uchun Python backend va AI pipeline’lar yozaman, keyin ularni o‘z GPU serverlarimda ishga tushiraman.',
-    'Пишу на Python бэкенды и AI-пайплайны для распознавания речи, перевода и синтеза голоса и сам запускаю их на своих GPU-серверах.',
+    'I write Python backends and AI pipelines for speech recognition, translation and voice synthesis, and run them on our own GPU servers.',
+    'Nutqni tanish, tarjima va ovoz sintezi uchun Python backend va AI pipeline’lar yozaman, keyin ularni o‘z GPU serverlarimizda ishga tushiraman.',
+    'Пишу на Python бэкенды и AI-пайплайны для распознавания речи, перевода и синтеза голоса и запускаю их на наших GPU-серверах.',
   ),
 }
 
@@ -119,17 +119,17 @@ export const projects: Project[] = [
         'Дообучил голосовую модель на 2×T4 16 GB / 96 GB RAM, проверил на RTX 5080: clone CER 0.049 при 1.4 GB VRAM.',
       ),
       tx(
-        'Silero VAD (ONNX) with barge-in and resume; text stays in sync with the voice.',
-        'Silero VAD (ONNX), barge-in va davom ettirish; matn ovoz bilan sinxron.',
-        'Silero VAD (ONNX) с barge-in и продолжением; текст синхронизирован с голосом.',
+        'Silero VAD (ONNX) handles barge-in and resume. The text stays in sync with the voice, and it holds up on mixed Uzbek–Russian speech.',
+        'Silero VAD (ONNX) barge-in va davom ettirishni boshqaradi. Matn ovoz bilan sinxron, aralash o‘zbek–rus nutqida ham barqaror.',
+        'Silero VAD (ONNX) отвечает за barge-in и продолжение. Текст синхронизирован с голосом и не сбивается на смешанной узбекско-русской речи.',
       ),
       tx(
-        'Stable on mixed Uzbek–Russian speech; 100 checks in 7 new test files.',
-        'Aralash o‘zbek–rus nutqida barqaror; 7 ta yangi test faylida 100 ta tekshiruv.',
-        'Стабильно на смешанной узбекско-русской речи; 100 проверок в 7 новых тестовых файлах.',
+        'Wrote 100 checks across 7 new test files.',
+        '7 ta yangi test faylida 100 ta tekshiruv yozdim.',
+        'Написал 100 проверок в 7 новых тестовых файлах.',
       ),
     ],
-    stack: ['Python', 'PyTorch', 'Silero VAD', 'ONNX', 'CUDA'],
+    stack: ['Python', 'TTS fine-tuning', 'Silero VAD', 'ONNX', 'CUDA'],
   },
   {
     id: 'osonslayd',
@@ -138,9 +138,9 @@ export const projects: Project[] = [
     domain: 'osonslayd.uz',
     role: tx('backend & AI', 'backend va AI', 'backend и AI'),
     summary: tx(
-      'Generates presentations from your documents.',
-      'Hujjatlaringizdan taqdimot yaratadi.',
-      'Делает презентации из ваших документов.',
+      'Turns a topic or your documents into a presentation.',
+      'Mavzu yoki hujjatlaringizdan taqdimot tayyorlaydi.',
+      'Делает презентацию из темы или ваших документов.',
     ),
     points: [
       tx(
@@ -179,17 +179,17 @@ export const projects: Project[] = [
         'Перенёс STT (faster-whisper large-v3-turbo), перевод (gpt-oss-20b) и TTS (CosyVoice2) на собственный GPU-сервер.',
       ),
       tx(
-        'Picked gpt-oss-20b over Qwen3-4B and Gemma 3 12B by testing on 11 real payloads: 0.3–1.0 s per request.',
+        'Picked gpt-oss-20b over Qwen3-4B and Gemma 3 12B after testing all three on 11 real payloads: 0.3–1.0 s per request.',
         'gpt-oss-20b’ni Qwen3-4B va Gemma 3 12B bilan 11 ta real so‘rovda solishtirib tanladim: har biriga 0.3–1.0 s.',
         'Выбрал gpt-oss-20b вместо Qwen3-4B и Gemma 3 12B по тесту на 11 реальных запросах: 0.3–1.0 с на запрос.',
       ),
       tx(
-        'Docker-free systemd services, a single-GPU-slot queue and a 2 GB RAM cap per model on a shared 7.7 GB server — a 33-request stress test ran with no OOM.',
-        'Docker’siz systemd servislar, bitta GPU slotli navbat va 7.7 GB umumiy serverda har modelga 2 GB RAM limiti — 33 so‘rovli stress testda OOM bo‘lmadi.',
-        'systemd-сервисы без Docker, очередь на один GPU-слот и лимит 2 GB RAM на модель на общем сервере 7.7 GB — стресс-тест на 33 запроса прошёл без OOM.',
+        'Docker-free systemd services, a single-GPU-slot queue and a 2 GB RAM cap per model on a shared 7.7 GB server. A 33-request stress test ran with no OOM.',
+        'Docker’siz systemd servislar, bitta GPU slotli navbat va 7.7 GB umumiy serverda har modelga 2 GB RAM limiti. 33 so‘rovli stress testda OOM bo‘lmadi.',
+        'systemd-сервисы без Docker, очередь на один GPU-слот и лимит 2 GB RAM на модель на общем сервере 7.7 GB. Стресс-тест на 33 запроса прошёл без OOM.',
       ),
       tx(
-        'HLS live preview, CPU/fallback provider failover, CI with lint, dependency audit and secret scan.',
+        'HLS live preview, failover to CPU or a fallback provider, and CI with lint, dependency audit and secret scan.',
         'HLS jonli ko‘rish, CPU/zaxira provayderga failover, lint, dependency audit va secret scan bilan CI.',
         'HLS live-превью, failover на CPU/резервного провайдера, CI с lint, аудитом зависимостей и поиском секретов.',
       ),
@@ -314,9 +314,9 @@ export const writing = {
 
 export const contact = {
   lead: tx(
-    'Open to backend, AI and DevOps roles. Write to me.',
-    'Backend, AI va DevOps lavozimlariga ochiqman. Yozing.',
-    'Открыт к позициям в backend, AI и DevOps. Пишите.',
+    'I’m open to backend, AI and DevOps roles. Message me on Telegram or LinkedIn.',
+    'Backend, AI va DevOps lavozimlariga ochiqman. Telegram yoki LinkedIn’da yozing.',
+    'Открыт к позициям в backend, AI и DevOps. Пишите в Telegram или LinkedIn.',
   ),
   links: [
     { key: 'telegram', value: '@pymuhandis', href: 'https://t.me/pymuhandis' },

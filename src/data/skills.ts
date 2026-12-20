@@ -46,7 +46,6 @@ export const skillGroups: SkillGroup[] = [
       { name: 'LLM selection', context: 'gpt-oss-20b over Qwen3-4B and Gemma 3 12B, tested on 11 real payloads.' },
       { name: 'Multi-LLM orchestration', context: 'OsonSlayd: 10+ providers, planner / builder split.' },
       { name: 'RAG', context: 'OsonSlayd answers from the uploaded documents.' },
-      { name: 'PyTorch', context: 'Training and fine-tuning the voice model.' },
     ],
   },
   {

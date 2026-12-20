@@ -2,7 +2,7 @@
 slug: three-models-one-small-server
 title: Three AI models on one small server
 project: V2V
-summary: How V2V's speech-to-text, translation and voice synthesis moved onto our own GPU server — and why the hard limit was RAM, not the GPU.
+summary: How V2V's speech-to-text, translation and voice synthesis moved onto our own GPU server, and how they share 7.7 GB of RAM.
 status: published
 tags: [Python, CUDA, systemd, DevOps]
 ---
@@ -17,36 +17,34 @@ own GPU server:
 | Translation | gpt-oss-20b                    |
 | TTS         | CosyVoice2                     |
 
-The server is shared, and it has **7.7 GB of RAM**. That number shaped every
-decision below more than the GPU did.
+The server is shared and has 7.7 GB of RAM, so most of the decisions below
+are about memory.
 
 ## One GPU slot, one queue
 
-Three models that each want the GPU will, sooner or later, all want it at the
-same moment. Instead of letting them fight over it, jobs go through a queue
-with a **single GPU slot**: one model works on the card at a time, everything
-else waits its turn. Waiting is predictable. Running out of memory is not.
+Three models that each use the GPU will sooner or later want it at the same
+moment. Jobs go through a queue with a single GPU slot: one model works on
+the card at a time, and the rest wait their turn.
 
 ## A RAM cap per model
 
-Each model service has a **2 GB RAM cap**. On a shared 7.7 GB machine, a model
-that grows without a limit does not just crash itself — it takes the
-neighbours down with it. A cap turns that into a failure of one service, which
-the rest of the system can survive.
+Each model service has a 2 GB RAM cap. On a shared 7.7 GB machine, a model
+that grows without a limit can starve everything else running there. With a
+cap, only that one service fails.
 
 ## systemd instead of Docker
 
-The model services run as plain **systemd services**, without Docker. systemd
-already gives me what I needed here: restarts, logs and resource limits per
-service, with nothing extra sitting between the model and the GPU.
+The model services run as plain systemd services, without Docker. systemd
+already gives each service restarts, logs and resource limits, and nothing
+extra sits between the model and the GPU.
 
-## Proving it
+## The stress test
 
-A setup like this is only as good as the moment everything arrives at once,
-so I stress-tested it with **33 requests**. It finished with **no OOM**.
+I sent 33 requests at the setup to see what happens when they arrive
+together. It finished with no OOM.
 
-## When the GPU is not there
+## When the GPU server is down
 
-Self-hosting adds a failure mode: the server itself. V2V keeps a **CPU /
-fallback provider failover**, so a request still has a path when the GPU
-server does not answer.
+Self-hosting adds one more thing that can fail: the server itself. V2V can
+fail over to CPU or a fallback provider, so a request still has a path when
+the GPU server does not answer.

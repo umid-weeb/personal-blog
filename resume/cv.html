@@ -6,7 +6,7 @@
 <style>
   @page { size: A4; margin: 11mm 15mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 9.6pt/1.42 "Helvetica Neue", Arial, sans-serif; color: #1d232b; }
+  body { margin: 0; font: 9.5pt/1.38 "Helvetica Neue", Arial, sans-serif; color: #1d232b; }
   a { color: inherit; text-decoration: none; }
   header { border-bottom: 1.5pt solid #1d232b; padding-bottom: 7pt; margin-bottom: 9pt; }
   h1 { font-size: 22pt; letter-spacing: .5pt; margin: 0; }
@@ -16,7 +16,7 @@
   h2 { font-size: 9.5pt; letter-spacing: 1.2pt; text-transform: uppercase; margin: 9pt 0 5pt;
        padding-bottom: 2pt; border-bottom: .6pt solid #c9d1d9; }
   p { margin: 0; }
-  .item { margin-bottom: 7pt; break-inside: avoid; }
+  .item { margin-bottom: 6pt; break-inside: avoid; }
   .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
   .head b { font-size: 10.2pt; }
   .head .meta { color: #4a5560; font-size: 8.8pt; white-space: nowrap; }
@@ -53,9 +53,9 @@
     <div class="head"><b>DOWO — Uzbek voice AI call-center</b><span class="meta">Team project · in progress</span></div>
     <div class="sub"><a href="https://dowo.uz">dowo.uz</a> · an AI operator that answers calls in Uzbek in real time</div>
     <ul>
-      <li>Fine-tuning the Uzbek TTS model and preparing and labeling its training data; launch follows once voice quality is right.</li>
+      <li>Fine-tuning the Uzbek TTS model and preparing and labeling its training data. We launch once the voice quality is right.</li>
       <li>Fine-tuned the voice model on 2×T4 16 GB / 96 GB RAM and tested it on an RTX 5080: clone CER 0.049 at 1.4 GB VRAM.</li>
-      <li>Silero VAD (ONNX) for barge-in and resume; text kept in sync with the voice; stable on mixed Uzbek–Russian speech.</li>
+      <li>Silero VAD (ONNX) handles barge-in and resume. The text stays in sync with the voice, and it holds up on mixed Uzbek–Russian speech.</li>
       <li>Wrote 100 checks across 7 new test files.</li>
     </ul>
   </div>
@@ -65,9 +65,9 @@
     <div class="sub"><a href="https://v2v.best">v2v.best</a> · speech-to-text → translation → voice synthesis</div>
     <ul>
       <li>Moved STT (faster-whisper large-v3-turbo), translation (gpt-oss-20b) and TTS (CosyVoice2) onto our own GPU server.</li>
-      <li>Chose gpt-oss-20b over Qwen3-4B and Gemma 3 12B after testing on 11 real payloads: 0.3–1.0 s per request.</li>
+      <li>Chose gpt-oss-20b over Qwen3-4B and Gemma 3 12B after testing all three on 11 real payloads: 0.3–1.0 s per request.</li>
       <li>Docker-free systemd services, a single-GPU-slot queue and a 2 GB RAM cap per model on a shared 7.7 GB server; a 33-request stress test ran with no OOM.</li>
-      <li>HLS live preview, CPU / fallback-provider failover, and CI with lint, dependency audit and secret scan.</li>
+      <li>HLS live preview, failover to CPU or a fallback provider, and CI with lint, dependency audit and secret scan.</li>
     </ul>
     <div class="stack">Python · FastAPI · PostgreSQL · Redis · CUDA · AWS EC2 · Cloudflare</div>
   </div>
