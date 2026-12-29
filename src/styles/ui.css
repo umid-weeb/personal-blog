@@ -1259,50 +1259,32 @@
 
 /* ─── CURSOR ──────────────────────────────────────────────────── */
 
-/* The custom cursor replaces the system one rather than decorating it.
-   Scoped to the world: read mode is a document and wants a real caret. */
-:root:has(.world-canvas) body { cursor: none; }
+/* Use a browser-native precision reticle instead of a DOM overlay.
+   The native cursor is above every stacking context, follows the mouse even
+   before the world input binds, and costs no animation-frame loop. */
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --station-cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012V5H12%20M20%205H27V12%20M27%2020V27H20%20M12%2027H5V20%22%20stroke%3D%22%2307121c%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M5%2012V5H12%20M20%205H27V12%20M27%2020V27H20%20M12%2027H5V20%22%20stroke%3D%22%23e9f1fb%22%20stroke-width%3D%221.65%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M16%2012L20%2016L16%2020L12%2016Z%22%20fill%3D%22%23e9f1fb%22%20stroke%3D%22%2307121c%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E") 16 16, auto;
+    --station-cursor-action: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012V3H12%20M20%203H29V12%20M29%2020V29H20%20M12%2029H3V20%22%20stroke%3D%22%2307121c%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M3%2012V3H12%20M20%203H29V12%20M29%2020V29H20%20M12%2029H3V20%22%20stroke%3D%22%235ad1ff%22%20stroke-width%3D%221.65%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M16%2010L22%2016L16%2022L10%2016Z%22%20fill%3D%22%235ad1ff%22%20stroke%3D%22%2307121c%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E") 16 16, pointer;
+  }
 
+  html,
+  body { cursor: var(--station-cursor); }
+
+  :root :is(a[href], button:not(:disabled), [role="button"], [role="menuitemradio"], label[for]) {
+    cursor: var(--station-cursor-action);
+  }
+
+  :root :is(:disabled, [aria-disabled="true"]) { cursor: not-allowed; }
+
+  :root :is(input:not([type="button"]):not([type="submit"]), textarea, [contenteditable="true"]) {
+    cursor: text;
+  }
+}
+
+/* Touch continues to use its natural affordances; no decorative pointer. */
 .cursor-dot,
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 400;
-  pointer-events: none;
-  border-radius: 999px;
-  will-change: transform;
-}
-
-.cursor-dot {
-  width: 5px;
-  height: 5px;
-  margin: -2.5px 0 0 -2.5px;
-  background: var(--cyan);
-}
-
-.cursor-ring {
-  width: 26px;
-  height: 26px;
-  margin: -13px 0 0 -13px;
-  border: 1px solid rgba(146, 190, 235, 0.35);
-  transition: width 0.3s var(--snap), height 0.3s var(--snap), margin 0.3s var(--snap),
-    border-color 0.3s var(--snap), background 0.3s var(--snap);
-}
-
-.cursor-ring.is-hot {
-  width: 44px;
-  height: 44px;
-  margin: -22px 0 0 -22px;
-  border-color: var(--cyan);
-  background: rgba(90, 209, 255, 0.09);
-}
-
-@media (hover: none) {
-  :root:has(.world-canvas) body { cursor: auto; }
-  .cursor-dot,
-  .cursor-ring { display: none; }
-}
+.cursor-ring { display: none; }
 
 /* ═══════════════════════════════════════════════════════════════
    PAGE ROUTES
