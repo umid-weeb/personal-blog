@@ -7,7 +7,6 @@ import { BlogArticle, BlogIndex } from '@/components/site/Blog'
 import { Boot } from '@/components/ui/Boot'
 import { Hud } from '@/components/ui/Hud'
 import { Joystick } from '@/components/ui/Joystick'
-import { Cursor } from '@/components/ui/Cursor'
 import { ZonePanel } from '@/components/ui/Panels'
 import { ProjectPanel } from '@/components/ui/ProjectPanel'
 import { getArticle } from '@/data/lab'
@@ -74,7 +73,6 @@ function WorldExperience() {
       <Joystick />
       <ZonePanel />
       <ProjectPanel />
-      <Cursor />
     </>
   )
 }
