@@ -1259,13 +1259,13 @@
 
 /* ─── CURSOR ──────────────────────────────────────────────────── */
 
-/* Use a browser-native precision reticle instead of a DOM overlay.
+/* Use the browser-native Comet pointer instead of a DOM overlay.
    The native cursor is above every stacking context, follows the mouse even
    before the world input binds, and costs no animation-frame loop. */
 @media (hover: hover) and (pointer: fine) {
   :root {
-    --station-cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012V5H12%20M20%205H27V12%20M27%2020V27H20%20M12%2027H5V20%22%20stroke%3D%22%2307121c%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M5%2012V5H12%20M20%205H27V12%20M27%2020V27H20%20M12%2027H5V20%22%20stroke%3D%22%23e9f1fb%22%20stroke-width%3D%221.65%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M16%2012L20%2016L16%2020L12%2016Z%22%20fill%3D%22%23e9f1fb%22%20stroke%3D%22%2307121c%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E") 16 16, auto;
-    --station-cursor-action: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012V3H12%20M20%203H29V12%20M29%2020V29H20%20M12%2029H3V20%22%20stroke%3D%22%2307121c%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M3%2012V3H12%20M20%203H29V12%20M29%2020V29H20%20M12%2029H3V20%22%20stroke%3D%22%235ad1ff%22%20stroke-width%3D%221.65%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M16%2010L22%2016L16%2022L10%2016Z%22%20fill%3D%22%235ad1ff%22%20stroke%3D%22%2307121c%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E") 16 16, pointer;
+    --station-cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20stroke%3D%22%2307121c%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%203L21%2011L14%2013L11%2021Z%22%20fill%3D%22%23e9f1fb%22%2F%3E%3Cpath%20d%3D%22M5%209L1.5%2015L5%2013Z%20M7%2014L4%2021L9%2018Z%22%20fill%3D%22%235ad1ff%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 4 4, auto;
+    --station-cursor-action: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20stroke%3D%22%2307121c%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%203L21%2011L14%2013L11%2021Z%22%20fill%3D%22%235ad1ff%22%2F%3E%3Cpath%20d%3D%22M5%209L1.5%2015L5%2013Z%20M7%2014L4%2021L9%2018Z%22%20fill%3D%22%23e9f1fb%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 4 4, pointer;
   }
 
   html,
